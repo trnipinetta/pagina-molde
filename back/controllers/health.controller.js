@@ -1,7 +1,13 @@
 const healthService = require('../service/health.service');
+const database = require('../config/database');
 
-function getHealth(_req, res) {
-  res.json(healthService.getStatus());
+async function getHealth(_req, res, next) {
+  try {
+    await database.checkConnection();
+    res.json(healthService.getStatus());
+  } catch (error) {
+    next(error);
+  }
 }
 
 module.exports = { getHealth };

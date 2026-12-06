@@ -1,21 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-body);
   color: #20231e;
   background: #f7f6f1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   --paper: #f7f6f1;
+  --paper-soft: #e9e9df;
   --ink: #20231e;
   --green: #596949;
+  --green-soft: #f3f5ef;
+  --accent: #c87550;
   --muted: #77796f;
   --line: #deded5;
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
 }
 
 * {
   box-sizing: border-box;
+}
+
+.site-shell {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
 }
 
 html {
@@ -62,7 +74,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -1px;
@@ -80,8 +92,15 @@ button {
   letter-spacing: -1px;
 }
 
+.brand-logo-image {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
 .brand-period {
-  color: #c87550;
+  color: var(--accent);
 }
 
 .main-nav {
@@ -95,7 +114,7 @@ button {
 
 .main-nav > a:not(.nav-contact):hover,
 .site-footer > a:not(.brand):hover {
-  color: #bf6849;
+  color: var(--accent);
 }
 
 .nav-contact {
@@ -165,7 +184,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #c87550;
+  background: var(--accent);
 }
 
 h1,
@@ -177,7 +196,7 @@ p {
 
 h1,
 h2 {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-heading);
 }
 
 .hero h1 {
@@ -242,14 +261,21 @@ h2 {
 }
 
 .text-link:hover {
-  color: #bf6849;
+  color: var(--accent);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .api-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #c87550;
+  background: var(--accent);
 }
 
 .api-dot.is-online {
@@ -262,7 +288,7 @@ h2 {
   height: 455px;
   justify-self: end;
   overflow: hidden;
-  background: #e9e9df;
+  background: var(--paper-soft);
 }
 
 .hero-art::before {
@@ -279,7 +305,7 @@ h2 {
   width: 107px;
   height: 107px;
   border-radius: 50%;
-  background: #c87550;
+  background: var(--accent);
 }
 
 .art-arch {
@@ -290,7 +316,7 @@ h2 {
   height: 306px;
   overflow: hidden;
   border-radius: 140px 140px 0 0;
-  background: #596949;
+  background: var(--green);
 }
 
 .arch-inner {
@@ -310,7 +336,7 @@ h2 {
   width: 73px;
   height: 157px;
   border-radius: 50% 50% 0 0;
-  background: #9c7156;
+  background: var(--accent);
   content: '';
 }
 
@@ -361,8 +387,8 @@ h2 {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #f7f6f1;
-  color: #596949;
+  background: var(--paper);
+  color: var(--green);
   font-size: 7px;
   letter-spacing: 1px;
   transform: rotate(9deg);
@@ -370,7 +396,7 @@ h2 {
 
 .art-sticker strong {
   margin: 2px 0;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-heading);
   font-size: 17px;
   letter-spacing: -1px;
 }
@@ -403,7 +429,7 @@ h2 {
 
 .intro-band {
   padding: 98px 0 90px;
-  background: #e9e9df;
+  background: var(--paper-soft);
 }
 
 .intro-content {
@@ -500,7 +526,7 @@ h2 {
 
 .service-card h3 {
   margin: 29px 0 10px;
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.7px;
@@ -523,13 +549,335 @@ h2 {
 }
 
 .service-card:hover .service-arrow {
-  color: #bf6849;
+  color: var(--accent);
   transform: translate(3px, -3px);
+}
+
+.booking-section {
+  padding: 98px 0 104px;
+  background: var(--paper-soft);
+}
+
+.booking-heading {
+  margin-bottom: 34px;
+}
+
+.booking-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  overflow: hidden;
+  border: 1px solid #deded5;
+  background: var(--paper);
+}
+
+.calendar-panel,
+.slots-panel {
+  padding: 32px;
+}
+
+.calendar-panel {
+  border-right: 1px solid var(--line);
+}
+
+.calendar-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.calendar-month h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.calendar-controls {
+  display: flex;
+  gap: 7px;
+}
+
+.calendar-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.calendar-controls button:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.calendar-controls button:disabled {
+  color: #b7b8ae;
+  cursor: not-allowed;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px 3px;
+  text-align: center;
+}
+
+.calendar-weekday {
+  padding-bottom: 8px;
+  color: #929389;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.calendar-day {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  justify-self: center;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.calendar-day:hover:not(:disabled):not(.is-selected) {
+  background: var(--paper-soft);
+}
+
+.calendar-day:disabled {
+  color: #c2c2b9;
+  cursor: not-allowed;
+}
+
+.calendar-day.is-selected {
+  background: var(--green);
+  color: white;
+}
+
+.calendar-hint {
+  margin: 16px 0 0;
+  color: #929389;
+  font-size: 10px;
+}
+
+.slots-panel {
+  min-width: 0;
+}
+
+.slots-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.slots-heading > span {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.slots-heading strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.time-slot {
+  min-height: 42px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: transparent;
+  color: #4f5348;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.time-slot:hover,
+.time-slot.is-selected {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+
+.booking-feedback {
+  margin: 0;
+  color: #77796f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.booking-feedback.is-error {
+  color: #a34135;
+}
+
+.booking-form {
+  display: grid;
+  gap: 13px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.booking-form h3 {
+  margin: 0 0 2px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 6px;
+  color: #62645b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.booking-form input,
+.booking-form select {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.modality-fieldset {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modality-fieldset legend {
+  margin-bottom: 2px;
+  color: #62645b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.modality-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modality-choice {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid #d5d6cc;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.modality-choice.is-selected {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.booking-form .modality-choice input[type="radio"],
+.admin-reschedule-dialog .modality-choice input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--green);
+}
+
+.modality-choice span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.modality-choice strong {
+  color: var(--ink);
+  font-size: 10px;
+}
+
+.modality-choice small {
+  color: #77796f;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.booking-repeat-hint {
+  display: block;
+  margin: 0;
+  color: #77796f;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.booking-submit {
+  width: fit-content;
+  min-height: 43px;
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.booking-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.booking-notice {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.booking-notice.success {
+  background: #e7eee2;
+  color: #425b37;
+}
+
+.booking-notice.error {
+  background: #f5e7e2;
+  color: #913e32;
 }
 
 .gallery-section {
   padding: 94px 0 102px;
-  background: #e9e9df;
+  background: var(--paper-soft);
 }
 
 .gallery-section .section-heading {
@@ -587,7 +935,7 @@ h2 {
 }
 
 .gallery-card figcaption strong {
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-heading);
   font-size: 18px;
   font-weight: 600;
 }
@@ -649,7 +997,7 @@ h2 {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: #e9e9df;
+  background: var(--paper-soft);
   color: var(--green);
   font-size: 11px;
   font-weight: 700;
@@ -716,7 +1064,7 @@ h2 {
   right: 20px;
   bottom: -132px;
   color: rgb(255 255 255 / 8%);
-  font-family: 'Manrope', sans-serif;
+  font-family: var(--font-heading);
   font-size: 390px;
   font-weight: 800;
   letter-spacing: -45px;
@@ -752,7 +1100,7 @@ h2 {
 
 .footer-location a:hover,
 .footer-socials a:hover {
-  color: #bf6849;
+  color: var(--accent);
 }
 
 .footer-socials {
@@ -779,6 +1127,1125 @@ h2 {
 
 .copyright {
   color: #9a9b91;
+}
+
+.admin-footer-link {
+  color: #9a9b91;
+  font-size: 9px;
+}
+
+.admin-footer-link:hover {
+  color: var(--green);
+}
+
+.admin-page {
+  min-height: 100vh;
+  padding: 28px 24px 64px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.admin-shell {
+  width: min(1220px, 100%);
+  margin: 0 auto;
+}
+
+.admin-brand {
+  margin-bottom: 64px;
+}
+
+.admin-login {
+  width: min(430px, 100%);
+  margin: 0 auto;
+  padding: 36px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 18px 45px rgb(32 35 30 / 6%);
+}
+
+.admin-login h1,
+.admin-agenda h1 {
+  margin: 17px 0 8px;
+  font-size: clamp(32px, 6vw, 46px);
+  letter-spacing: -2px;
+}
+
+.admin-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.admin-login form {
+  display: grid;
+  gap: 16px;
+  margin-top: 27px;
+}
+
+.admin-login label {
+  display: grid;
+  gap: 7px;
+  color: #62645b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.admin-login input,
+.admin-date-picker input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.admin-login form .button {
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.admin-error {
+  margin: 0;
+  color: #a34135;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-loading,
+.admin-empty {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.admin-agenda {
+  padding: 36px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 18px 45px rgb(32 35 30 / 6%);
+}
+
+.admin-agenda-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 27px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-agenda-header h1 {
+  margin-top: 14px;
+}
+
+.admin-business-settings {
+  padding: 24px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-business-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.admin-business-settings-header h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.admin-business-settings-header p,
+.admin-schedule-caution,
+.admin-business-closed {
+  margin: 6px 0 0;
+  color: #77796f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.admin-business-settings-form {
+  display: grid;
+  gap: 16px;
+  padding: 17px 0 22px;
+}
+
+.admin-schedule-caution {
+  margin: 0;
+  color: var(--green);
+}
+
+.admin-schedule-notice {
+  margin: 14px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.admin-schedule-notice.success {
+  color: #425744;
+}
+
+.admin-business-days {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-business-day {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+
+.admin-business-day legend {
+  padding: 0 5px;
+}
+
+.admin-business-day-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-business-day-toggle input {
+  accent-color: var(--green);
+}
+
+.admin-business-intervals {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.admin-business-interval {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.admin-business-interval label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #77796f;
+  font-size: 10px;
+}
+
+.admin-business-interval input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 7px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-business-closed {
+  margin: 0;
+}
+
+.admin-logout {
+  min-height: 39px;
+  padding: 0 13px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: transparent;
+  color: #5e6057;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-logout:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.admin-date-picker {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 26px 0 22px;
+}
+
+.admin-date-picker label {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.admin-date-picker input {
+  min-height: 40px;
+}
+
+.admin-date-picker h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-appointment-list {
+  border-top: 1px solid var(--line);
+}
+
+.admin-appointment {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-appointment-time {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--green);
+}
+
+.admin-appointment-time strong {
+  font-family: var(--font-heading);
+  font-size: 21px;
+}
+
+.admin-appointment-time span {
+  color: #929389;
+  font-size: 11px;
+}
+
+.admin-appointment-details {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+}
+
+.admin-appointment-details h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 15px;
+}
+
+.admin-appointment-details p,
+.admin-appointment-details a {
+  margin: 0;
+  color: #77796f;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.admin-appointment-details a:hover {
+  color: var(--green);
+}
+
+.admin-calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 27px 0 18px;
+}
+
+.admin-calendar-toolbar h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  padding-top: 26px;
+}
+
+.admin-calendar-sidebar {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+}
+
+.admin-calendar-sidebar .admin-calendar-toolbar {
+  padding: 0 0 14px;
+}
+
+.admin-calendar-sidebar .admin-calendar-toolbar h2 {
+  font-size: 16px;
+}
+
+.admin-calendar-sidebar .admin-calendar-toolbar .calendar-controls {
+  gap: 5px;
+}
+
+.admin-calendar-sidebar .admin-calendar-toolbar .calendar-controls button {
+  width: 32px;
+  height: 32px;
+}
+
+.admin-calendar-sidebar .admin-calendar-day,
+.admin-calendar-sidebar .admin-calendar-empty {
+  min-height: 0;
+  aspect-ratio: 1;
+}
+
+.admin-calendar-sidebar .admin-calendar-day {
+  gap: 2px;
+  padding: 5px;
+  border-radius: 7px;
+}
+
+.admin-calendar-sidebar .admin-calendar {
+  gap: 3px;
+}
+
+.admin-calendar-sidebar .admin-calendar-weekday {
+  padding: 5px 2px;
+  font-size: 9px;
+}
+
+.admin-date-picker {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 0 17px;
+}
+
+.admin-date-picker .admin-day-heading .section-kicker {
+  margin: 0 0 5px;
+}
+
+.admin-date-picker .admin-day-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.admin-date-picker .admin-date-input {
+  display: grid;
+  gap: 6px;
+  color: #77796f;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.admin-date-picker .admin-date-input input {
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-week-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+}
+
+.admin-add-appointment {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.admin-week-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.admin-week-grid {
+  min-width: 826px;
+}
+
+.admin-week-row {
+  display: grid;
+  grid-template-columns: 42px repeat(7, minmax(112px, 1fr));
+}
+
+.admin-week-row.is-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.admin-week-time-heading,
+.admin-week-time-label {
+  padding: 10px 6px;
+  color: #77796f;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.admin-week-time-heading {
+  align-self: end;
+}
+
+.admin-week-day-heading {
+  display: grid;
+  min-width: 0;
+  min-height: 53px;
+  align-content: center;
+  gap: 3px;
+  padding: 7px 5px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+}
+
+.admin-week-day-heading span {
+  overflow: hidden;
+  color: #77796f;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.admin-week-day-heading strong {
+  font-family: var(--font-heading);
+  font-size: 11px;
+}
+
+.admin-week-day-heading.is-selected {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.admin-week-day-heading:hover {
+  background: #f8f9f6;
+}
+
+.admin-week-time-label {
+  padding-top: 12px;
+  color: var(--green);
+}
+
+.admin-week-slot {
+  min-width: 0;
+  min-height: 78px;
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.admin-week-slot.is-open {
+  background: #fff;
+}
+
+.admin-week-slot.is-closed {
+  background: #f8f8f5;
+}
+
+.admin-week-free-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.admin-week-add-slot {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d5d6cc;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.admin-week-add-slot:hover:not(:disabled) {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+.admin-week-add-slot:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-week-occupied {
+  color: #77796f;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.admin-week-appointment {
+  gap: 5px;
+  min-width: 0;
+  padding: 7px;
+  border-left-width: 2px;
+}
+
+.admin-week-appointment.is-in-person {
+  border-left-color: #667951;
+  background: #f1f4ec;
+}
+
+.admin-week-appointment.is-virtual {
+  border-left-color: #52749b;
+  background: #edf3f9;
+}
+
+.appointment-modality-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 6px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.appointment-modality-badge.is-in-person {
+  background: #dfe8d7;
+  color: #4c6138;
+}
+
+.appointment-modality-badge.is-virtual {
+  background: #dce8f4;
+  color: #3e6085;
+}
+
+.admin-week-appointment h3 {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.admin-week-appointment-name {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.admin-week-appointment-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.admin-week-appointment-name:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.admin-week-appointment p,
+.admin-week-appointment .admin-time-contact a {
+  font-size: 9px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.admin-week-appointment .admin-appointment-actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.admin-week-repeat-controls {
+  display: grid;
+  gap: 5px;
+  padding-top: 5px;
+  border-top: 1px solid rgb(0 0 0 / 8%);
+}
+
+.admin-week-repeat-controls label {
+  display: grid;
+  gap: 3px;
+  color: #77796f;
+  font-size: 8px;
+}
+
+.admin-week-repeat-controls select {
+  width: 100%;
+  min-height: 28px;
+  padding: 4px;
+  border: 1px solid #d5d6cc;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 9px;
+}
+
+.admin-week-repeat-controls p {
+  margin: 0;
+  color: #77796f;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.admin-week-appointment .admin-action-button {
+  min-height: 27px;
+  padding: 3px 4px;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.admin-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.admin-calendar-weekday {
+  padding: 8px 4px;
+  color: #77796f;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.admin-calendar-empty {
+  min-height: 102px;
+}
+
+.admin-calendar-day {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 102px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.admin-calendar-day:hover,
+.admin-calendar-day.is-selected {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.admin-calendar-day.is-week-selected {
+  background: #f8f9f6;
+}
+
+.admin-calendar-day.is-selected {
+  background: var(--green-soft);
+}
+
+.admin-calendar-day.has-appointments:not(.is-selected) {
+  border-color: #cdd8c9;
+  background: #e8eee4;
+}
+
+.admin-calendar-day.has-appointments:not(.is-selected):hover {
+  border-color: var(--green);
+  background: #dfe8d7;
+}
+
+.admin-calendar-day-number {
+  align-self: flex-start;
+  color: #686a60;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-day-timeline {
+  border-top: 1px solid var(--line);
+}
+
+.admin-day-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  min-height: 74px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-day-time {
+  padding: 18px 12px 12px 0;
+  color: var(--green);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-day-slot {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 0 10px 16px;
+  border-left: 1px solid var(--line);
+}
+
+.admin-slot-free {
+  color: #999a91;
+  font-size: 11px;
+}
+
+.admin-time-appointment {
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--green);
+  background: var(--green-soft);
+}
+
+.admin-time-appointment-details {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.admin-time-appointment-details h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 14px;
+}
+
+.admin-time-appointment-details p,
+.admin-time-contact a {
+  margin: 0;
+  color: #77796f;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.admin-time-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.admin-time-contact a:hover {
+  color: var(--green);
+}
+
+.admin-series-scope {
+  color: #77796f !important;
+  font-style: italic;
+}
+
+.admin-action-notice {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-action-notice.success {
+  background: #edf3e9;
+  color: #425744;
+}
+
+.admin-action-notice.error {
+  background: #fbefec;
+  color: #a34135;
+}
+
+.admin-appointment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.admin-action-button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: #fff;
+  color: #5e6057;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+}
+
+.admin-action-button:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.admin-action-button.is-danger:hover:not(:disabled) {
+  border-color: #a34135;
+  color: #a34135;
+}
+
+.admin-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-reschedule-form {
+  display: grid;
+  width: min(390px, 100%);
+  gap: 11px;
+  margin-top: 13px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #f8f8f4;
+}
+
+.admin-reschedule-form label {
+  display: grid;
+  gap: 6px;
+  color: #62645b;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admin-reschedule-form input,
+.admin-reschedule-form select {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 9px;
+  border: 1px solid #d5d6cc;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-reschedule-form .button {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 10px;
+}
+
+.admin-modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 24px;
+  background: rgb(26 29 25 / 52%);
+  backdrop-filter: blur(4px);
+}
+
+.admin-reschedule-dialog {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgb(22 27 21 / 24%);
+}
+
+.admin-reschedule-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.admin-reschedule-dialog-header .section-kicker {
+  margin: 0 0 8px;
+}
+
+.admin-reschedule-dialog-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.admin-reschedule-customer {
+  margin: 7px 0 0;
+  color: #77796f;
+  font-size: 12px;
+}
+
+.admin-modal-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: #6d7066;
+  cursor: pointer;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.admin-modal-close:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.admin-modal-close:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.admin-reschedule-current {
+  display: grid;
+  gap: 5px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  border: 1px solid #e3e5db;
+  border-radius: 5px;
+  background: #f6f7f2;
+}
+
+.admin-reschedule-current span:first-child {
+  color: #77796f;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.admin-reschedule-current strong {
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.admin-reschedule-current span:last-child {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-reschedule-dialog .admin-reschedule-form {
+  width: 100%;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.admin-reschedule-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-reschedule-dialog .admin-reschedule-form label {
+  gap: 7px;
+  color: #55594f;
+  font-size: 11px;
+}
+
+.admin-reschedule-dialog .admin-reschedule-form .modality-choice {
+  display: flex;
+}
+
+.admin-reschedule-dialog .admin-reschedule-form input,
+.admin-reschedule-dialog .admin-reschedule-form select {
+  min-height: 44px;
+  padding: 0 11px;
+  border: 1px solid #d5d8cd;
+  border-radius: 4px;
+  font-size: 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.admin-reschedule-dialog .admin-reschedule-form input:focus,
+.admin-reschedule-dialog .admin-reschedule-form select:focus {
+  border-color: var(--green);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(77 96 65 / 12%);
+}
+
+.admin-reschedule-status,
+.admin-reschedule-help {
+  margin: 0;
+  color: #77796f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.admin-reschedule-help {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-reschedule-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.admin-reschedule-actions .button-dark,
+.admin-reschedule-actions .admin-action-button {
+  min-height: 42px;
+  padding: 0 15px;
+  font-size: 11px;
+}
+
+.admin-create-appointment-dialog {
+  width: min(620px, 100%);
+}
+
+.admin-create-appointment-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
 @media (min-width: 1440px) {
@@ -841,6 +2308,25 @@ h2 {
     align-items: flex-start;
     flex-direction: column;
     gap: 17px;
+  }
+
+  .main-nav {
+    gap: 20px;
+    font-size: 11px;
+  }
+
+  .booking-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .calendar-panel,
+  .slots-panel {
+    padding: 24px;
+  }
+
+  .calendar-day {
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -913,6 +2399,49 @@ h2 {
   .nav-contact {
     justify-content: space-between;
     margin-top: 14px;
+  }
+
+  .booking-section {
+    padding: 70px 0 75px;
+  }
+
+  .booking-heading {
+    margin-bottom: 24px;
+  }
+
+  .booking-card {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-panel,
+  .slots-panel {
+    padding: 22px 18px;
+  }
+
+  .calendar-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .calendar-month h3 {
+    font-size: 17px;
+  }
+
+  .calendar-grid {
+    gap: 7px 3px;
+  }
+
+  .calendar-day {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slots-heading strong {
+    font-size: 15px;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero {
@@ -1160,9 +2689,182 @@ h2 {
 
   .site-footer p,
   .footer-status,
+  .admin-footer-link,
   .site-footer > a:not(.brand),
   .copyright {
     font-size: 9px;
+  }
+
+  .admin-page {
+    padding: 22px 18px 48px;
+  }
+
+  .admin-brand {
+    margin-bottom: 42px;
+  }
+
+  .admin-login,
+  .admin-agenda {
+    padding: 25px 20px;
+  }
+
+  .admin-agenda-header {
+    align-items: flex-start;
+  }
+
+  .admin-appointment {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .admin-day-row {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .admin-agenda {
+    padding: 26px 20px;
+  }
+
+  .admin-calendar-layout {
+    grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .admin-calendar {
+    gap: 3px;
+  }
+
+  .admin-calendar-day,
+  .admin-calendar-empty {
+    min-height: 82px;
+  }
+
+  .admin-calendar-day {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-calendar-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .admin-calendar-sidebar {
+    position: static;
+  }
+
+  .admin-calendar-sidebar .admin-calendar-day,
+  .admin-calendar-sidebar .admin-calendar-empty {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-agenda {
+    padding: 22px 14px;
+  }
+
+  .admin-modal-backdrop {
+    padding: 12px;
+  }
+
+  .admin-reschedule-dialog {
+    max-height: calc(100vh - 24px);
+    padding: 22px 18px;
+  }
+
+  .admin-reschedule-dialog-header h2 {
+    font-size: 21px;
+  }
+
+  .admin-reschedule-fields,
+  .admin-create-appointment-fields,
+  .admin-reschedule-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-reschedule-actions {
+    display: grid;
+  }
+
+  .admin-reschedule-actions .button,
+  .admin-reschedule-actions .admin-action-button {
+    width: 100%;
+  }
+
+  .admin-week-controls {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .admin-business-settings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-business-days {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-business-interval {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-business-interval .admin-action-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .admin-calendar-toolbar h2 {
+    font-size: 19px;
+  }
+
+  .admin-calendar {
+    gap: 2px;
+  }
+
+  .admin-calendar-day,
+  .admin-calendar-empty {
+    min-height: 64px;
+  }
+
+  .admin-date-picker {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-calendar-day {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .admin-appointment {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .admin-appointment-time strong {
+    font-size: 18px;
+  }
+
+  .admin-day-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .admin-day-time {
+    padding-right: 6px;
+    font-size: 13px;
+  }
+
+  .admin-day-slot {
+    padding-left: 9px;
+  }
+
+  .admin-time-appointment {
+    padding: 10px;
   }
 }
 
